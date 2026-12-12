@@ -1,0 +1,49 @@
+{
+  "name": "privacy-first-memory-engine",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Three-layer memory for AI security agents with client-side PII/secrets redaction",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./PrivacyShield": {
+      "types": "./dist/utils/PrivacyShield.d.ts",
+      "import": "./dist/utils/PrivacyShield.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "demo": "tsx examples/demo.ts",
+    "demo:ic": "tsx examples/institutional-office-demo.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai",
+    "memory",
+    "security",
+    "pii",
+    "redaction",
+    "llm",
+    "audit"
+  ],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
